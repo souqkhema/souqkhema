@@ -482,15 +482,16 @@
     header{ padding:34px 16px 30px; }
   }
 </style>
-<!-- ============================================================
-     ANALYTICS PLACEHOLDER — Google Analytics measurement ID: G-XXXX
-     No analytics account is connected yet, so nothing is loaded here.
-     When a real measurement ID (G-...) is available, add the official
-     gtag.js snippet in this spot using that ID. The trackEvent() helper
-     in the main script below already sends page_view, shop_list_view,
-     shop_view and contact_click events to window.dataLayer / gtag,
-     so no other code changes will be needed.
-     ============================================================ -->
+<!-- Google Analytics (GA4) — measurement ID G-Z2CGFQ72V3.
+     send_page_view is off because trackEvent() below sends page_view,
+     shop_list_view, shop_view and contact_click events itself. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2CGFQ72V3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-Z2CGFQ72V3', { send_page_view: false });
+</script>
 </head>
 <body>
 
