@@ -704,6 +704,11 @@
 <footer>
   <div class="footer-brand wordmark">سوق الخيمة</div>
   <div class="footer-tag">كل محلات الخيام والمجالس والكنب في مكان واحد — souqkhema.com</div>
+  <div style="margin-bottom:14px">
+    <a class="footer-email" style="margin:0 8px" href="/tents-hafar-al-batin.html">محلات الخيام في حفر الباطن</a>
+    <a class="footer-email" style="margin:0 8px" href="/royal-hair-houses-hafar-al-batin.html">بيوت شعر ملكية في حفر الباطن</a>
+    <a class="footer-email" style="margin:0 8px" href="/sofas-majlis-hafar-al-batin.html">محلات الكنب والمجالس في حفر الباطن</a>
+  </div>
   <a class="footer-email" href="mailto:souqkhema@gmail.com">📧 souqkhema@gmail.com</a>
   <div class="signature">© 2026 سوق الخيمة — جميع الحقوق محفوظة</div>
 </footer>
@@ -1477,6 +1482,15 @@ window.addEventListener("popstate", (e)=>{
 });
 
 renderAll();
+/* Category pages link here with ?cat=khema|mafroshat|kenaf */
+(function(){
+  const cat = new URLSearchParams(window.location.search).get("cat");
+  if(cat && catLabels[cat]){
+    activeCat = cat;
+    document.querySelectorAll(".cat-tile").forEach(t=>t.classList.toggle("active", t.dataset.cat === cat));
+    renderList(cat);
+  }
+})();
 trackEvent("page_view", { page_title: document.title, shop_count: shops.length });
 trackEvent("shop_list_view", { shop_count: shops.length });
 
